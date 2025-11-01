@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PitchCraft — Neon Edition</title>
+  <style>
+    :root {
+      --bg: radial-gradient(circle at top left, #0f172a, #020617);
+      --card: rgba(15, 23, 42, 0.85);
+      --accent1: #7c3aed;
+      --accent2: #06b6d4;
+      --accent3: #22c55e;
+      --muted: #a1a8b5;
+      --radius: 16px;
+      --shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, sans-serif;
+      background: var(--bg);
+      color: #e7eef8;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px;
+      overflow-x: hidden;
+      animation: fadeIn 1s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .app {
+      width: 1100px;
+      max-width: 96%;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 24px;
+    }
+    .sidebar {
+      background: var(--card);
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      transition: all 0.4s ease;
+      animation: floatIn 0.8s ease-out;
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    h1 {
+      font-size: 24px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      animation: hueShift 6s infinite alternate ease-in-out;
+    }
+    @keyframes hueShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+    input[type=text], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent2);
+      box-shadow: 0 0 8px var(--accent2);
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .btn {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+    }
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(6, 182, 212, 0.5);
+    }
+    .secondary {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--accent2);
+      border-radius: 12px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .secondary:hover { background: rgba(255,255,255,0.15); transform: scale(1.03); }
+    .output {
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.07));
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.03), 0 6px 30px rgba(0,0,0,0.5);
+      animation: fadeIn 1s ease-out 0.3s both;
+    }
+    .card {
+      background: rgba(255,255,255,0.04);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-3px);
+    }
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      animation: pulse 2s infinite alternate;
+    }
+    @keyframes pulse {
+      from { box-shadow: 0 0 8px var(--accent1); }
+      to { box-shadow: 0 0 16px var(--accent2); }
+    }
+    h3 {
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      opacity: 0.75;
+      animation: fadeIn 1.2s ease-in 0.4s both;
+    }
+    @media (max-width: 960px) { .app { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <h1>⚡ PitchCraft — Neon Edition</h1>
+      <p class="muted">Generate powerful startup pitches with glowing colors and smooth animations.</p>
+      <label>Idea Title</label>
+      <input id="ideaTitle" type="text" placeholder="e.g. MentorMate — connect students with mentors">
+      <label>Description</label>
+      <textarea id="ideaDesc" placeholder="Describe your idea briefly"></textarea>
+      <label>Industry</label>
+      <select id="industry">
+        <option value="education">Education</option>
+        <option value="health">Health</option>
+        <option value="fintech">Fintech</option>
+        <option value="marketplace">Marketplace</option>
+        <option value="productivity">Productivity</option>
+        <option value="other">Other</option>
+      </select>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="generateBtn">✨ Generate</button>
+        <button class="secondary" id="clearBtn">Clear</button>
+      </div>
+      <footer>PitchCraft Neon Edition — HTML + CSS + JS</footer>
+    </aside>
+    <section class="output">
+      <div class="hero">
+        <div>
+          <h2 id="outName">Your Startup Name</h2>
+          <div class="muted" id="outTagline">Tagline will appear here</div>
+        </div>
+        <div><div class="tag" id="outIndustry">Industry</div></div>
+      </div>
+      <div class="card"><h3>Elevator Pitch</h3><div id="outPitch">—</div></div>
+      <div class="card"><h3>Problem</h3><div id="outProblem">—</div></div>
+      <div class="card"><h3>Solution</h3><div id="outSolution">—</div></div>
+      <div class="card"><h3>Target Audience</h3><div id="outAudience">—</div></div>
+      <div class="card"><h3>Hero Copy</h3><div id="outHeroCopy">—</div></div>
+      <div class="card"><h3>Logo Concept</h3><div id="outLogo">—</div></div>
+    </section>
+  </main>
+  <script>
+    const el = id => document.getElementById(id);
+    const templates = {
+      names: ["%sify", "%sMate", "%sly", "%sLink", "%sFlow", "%sForge"],
+      taglines: ["Empowering %s through innovation.", "Smarter %s for everyone.", "Where ideas meet execution.", "Simplifying %s forever."],
+      pitches: ["%s helps users by simplifying %s with next-gen tools.", "%s redefines how we approach %s in modern life.", "We bring effortless %s transformation through AI."]
+    };
+    function pick(a){return a[Math.floor(Math.random()*a.length)];}
+    function clean(s){return s.split(/[:\-–|\/]/)[0].trim();}
+    function generate(){
+      const title=el('ideaTitle').value.trim()||'Idea';
+      const desc=el('ideaDesc').value.trim()||'productivity';
+      const industry=el('industry').value;
+      const base=clean(title);
+      const name=pick(templates.names).replace('%s',base);
+      const tagline=pick(templates.taglines).replace(/%s/g,industry);
+      const pitch=pick(templates.pitches).replace(/%s/g,desc);
+      el('outName').textContent=name;
+      el('outTagline').textContent=tagline;
+      el('outIndustry').textContent=industry;
+      el('outPitch').textContent=pitch;
+      el('outProblem').textContent=`People face challenges managing ${desc}.`;
+      el('outSolution').textContent=`${name} solves this with smart, creative solutions.`;
+      el('outAudience').textContent=`${industry} professionals who crave better innovation.`;
+      el('outHeroCopy').textContent=`${name}: ${tagline}`;
+      el('outLogo').textContent=`A glowing ${industry} logo combining ${name[0]} & ${industry}.`;
+    }
+    el('generateBtn').onclick=generate;
+    el('clearBtn').onclick=()=>{
+      ['ideaTitle','ideaDesc'].forEach(id=>el(id).value='');
+      ['outName','outTagline','outPitch','outProblem','outSolution','outAudience','outHeroCopy','outLogo'].forEach(id=>el(id).textContent='—');
+    };
+  </script>
+</body>
+</html>
